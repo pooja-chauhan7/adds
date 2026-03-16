@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentGro Carousel 1 Mockup</title>
+    <style>
+        body { margin: 0; font-family: 'Montserrat', sans-serif; background: #f0f0f0; }
+        .carousel { width: 1080px; height: 1080px; margin: 20px auto; position: relative; border: 2px solid #ccc; }
+        .slide { width: 100%; height: 100%; position: absolute; opacity: 0; transition: opacity 0.5s; background: linear-gradient(135deg, #007BFF, #28A745); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50px; box-sizing: border-box; }
+        .slide.active { opacity: 1; }
+        .logo { font-size: 48px; font-weight: bold; margin-bottom: 20px; }
+        h1 { font-size: 72px; margin: 0 0 20px; }
+        p { font-size: 36px; font-family: 'Open Sans', sans-serif; margin: 0 0 30px; }
+        .cta { background: white; color: #007BFF; padding: 20px 40px; font-size: 40px; font-weight: bold; border-radius: 50px; text-decoration: none; }
+        .nav { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); }
+        .dot { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.5); display: inline-block; margin: 0 10px; cursor: pointer; }
+        .dot.active { background: white; }
+        button { background: none; border: none; font-size: 30px; cursor: pointer; margin: 0 10px; color: white; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="carousel">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <div class="logo">TalentGro</div>
+            <h1>Unlock Your Future!</h1>
+            <p>TalentGro Internship Programme</p>
+            <p>Global opportunities for ambitious talent.</p>
+            <p>Swipe ➡️</p>
+        </div>
+        <!-- Slide 2 -->
+        <div class="slide">
+            <h1>What You Gain:</h1>
+            <p>💼 Hands-on projects</p>
+            <p>👥 Expert Mentorship</p>
+            <p>📈 Skill Development</p>
+            <p>🌍 Global Networking</p>
+        </div>
+        <!-- Slide 3 -->
+        <div class="slide">
+            <h1>Success Stories</h1>
+            <p>\"TalentGro transformed my career!\"</p>
+            <p>- Intern Alum</p>
+            <p>90% Full-time Placement Rate</p>
+        </div>
+        <!-- Slide 4 -->
+        <div class="slide">
+            <h1>Ready to Grow?</h1>
+            <p>For students & grads 18+, passionate about tech/business.</p>
+            <a href="https://talentgroglobal.com/" class="cta" target="_blank">Apply Now!</a>
+        </div>
+    </div>
+    <div class="nav">
+        <button onclick="prevSlide()">❮</button>
+        <span class="dot active" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <button onclick="nextSlide()">❯</button>
+    </div>
+    <script>
+        let slideIndex = 1;
+        showSlide(slideIndex);
+        function nextSlide() { showSlide(slideIndex += 1); }
+        function prevSlide() { showSlide(slideIndex += -1); }
+        function currentSlide(n) { showSlide(slideIndex = n); }
+        function showSlide(n) {
+            let slides = document.querySelectorAll('.slide');
+            let dots = document.querySelectorAll('.dot');
+            if (n > slides.length) slideIndex = 1;
+            if (n < 1) slideIndex = slides.length;
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            slides[slideIndex-1].classList.add('active');
+            dots[slideIndex-1].classList.add('active');
+        }
+    </script>
+</body>
+</html>

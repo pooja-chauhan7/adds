@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentGro Ads Collection</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #333; }
+        .hero { text-align: center; padding: 60px 20px; color: white; }
+        .hero h1 { font-size: 3em; margin-bottom: 10px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.3em; opacity: 0.9; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.2); }
+        .card-thumb { height: 200px; background: linear-gradient(45deg, #ff6b6b, #4ecdc4); display: flex; align-items: center; justify-content: center; font-size: 4em; color: white; }
+        .card-content { padding: 25px; text-align: center; }
+        .card h3 { font-size: 1.5em; margin-bottom: 10px; color: #333; }
+        .card p { color: #666; margin-bottom: 20px; }
+        .btn { background: linear-gradient(45deg, #ff6b6b, #feca57); color: white; padding: 15px 30px; border: none; border-radius: 50px; font-size: 1.1em; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; transition: transform 0.3s; }
+        .btn:hover { transform: scale(1.05); }
+        @media (max-width: 768px) { .hero h1 { font-size: 2em; } .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>🚀 TalentGro Ads Collection</h1>
+        <p>Explore 4 unique ad designs for Global Internship Program</p>
+    </section>
+    <section class="grid">
+        <div class="card">
+            <div class="card-thumb">1</div>
+            <div class="card-content">
+                <h3>Ad 1 - Career Launch</h3>
+                <p>Gradient design with skills showcase</p>
+                <a href="ad1.html" class="btn" target="_blank">View Ad 1</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-thumb">2</div>
+            <div class="card-content">
+                <h3>Ad 2 - Testimonial</h3>
+                <p>Pastel quote-style ad</p>
+                <a href="ad2.html" class="btn" target="_blank">View Ad 2</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-thumb">3</div>
+            <div class="card-content">
+                <h3>Ad 3 - Stats</h3>
+                <p>Glassmorphism stats grid</p>
+                <a href="ad3_fixed.html" class="btn" target="_blank">View Ad 3</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-thumb">4</div>
+            <div class="card-content">
+                <h3>Ad 4 - Urgency</h3>
+                <p>List with limited spots ribbon</p>
+                <a href="ad4.html" class="btn" target="_blank">View Ad 4</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

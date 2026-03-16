@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentGro Carousel 2 Mockup</title>
+    <style>
+        body { margin: 0; font-family: 'Montserrat', sans-serif; background: #f0f0f0; }
+        .carousel { width: 1080px; height: 1080px; margin: 20px auto; position: relative; border: 2px solid #ccc; }
+        .slide { width: 100%; height: 100%; position: absolute; opacity: 0; transition: opacity 0.5s; background: linear-gradient(135deg, #28A745, #007BFF); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50px; box-sizing: border-box; }
+        .slide.active { opacity: 1; }
+        .logo { font-size: 48px; font-weight: bold; margin-bottom: 20px; }
+        h1 { font-size: 72px; margin: 0 0 20px; }
+        p { font-size: 36px; font-family: 'Open Sans', sans-serif; margin: 0 0 30px; }
+        .cta { background: white; color: #28A745; padding: 20px 40px; font-size: 40px; font-weight: bold; border-radius: 50px; text-decoration: none; }
+        .steps { list-style: none; padding: 0; }
+        .steps li { font-size: 38px; margin: 20px 0; }
+        .nav { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); }
+        .dot { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.5); display: inline-block; margin: 0 10px; cursor: pointer; }
+        .dot.active { background: white; }
+        button { background: none; border: none; font-size: 30px; cursor: pointer; margin: 0 10px; color: white; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="carousel">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <div class="logo">TalentGro</div>
+            <h1>Internship Timeline</h1>
+            <svg viewBox="0 0 400 200" style="width:600px;height:300px;margin:20px 0;">
+                <rect x="10" y="80" width="100" height="20" rx="10" fill="white" opacity="0.9"/>
+                <text x="60" y="92" fill="#007BFF" font-size="16" text-anchor="middle">Q1 Apply</text>
+                <rect x="140" y="50" width="100" height="20" rx="10" fill="white" opacity="0.9"/>
+                <text x="190" y="62" fill="#007BFF" font-size="16" text-anchor="middle">Q2 Start</text>
+                <rect x="270" y="80" width="100" height="20" rx="10" fill="white" opacity="0.9"/>
+                <text x="320" y="92" fill="#007BFF" font-size="16" text-anchor="middle">Q3 Projects</text>
+                <line x1="110" y1="90" x2="140" y2="60" stroke="white" stroke-width="4"/>
+                <line x1="240" y1="60" x2="270" y2="90" stroke="white" stroke-width="4"/>
+            </svg>
+        </div>
+        <!-- Slide 2 -->
+        <div class="slide">
+            <h1>How to Apply</h1>
+            <ul class="steps">
+                <li>1️⃣ Visit talentgroglobal.com</li>
+                <li>2️⃣ Submit Resume</li>
+                <li>3️⃣ Ace Interview</li>
+                <li>4️⃣ Join the Team!</li>
+            </ul>
+        </div>
+        <!-- Slide 3 -->
+        <div class="slide">
+            <h1>Spots Limited!</h1>
+            <p>Apply Today - Rolling Admissions</p>
+            <p>#TalentGroIntern #GrowWithUs</p>
+            <a href="https://talentgroglobal.com/" class="cta" target="_blank">Apply Now!</a>
+        </div>
+    </div>
+    <div class="nav">
+        <button onclick="prevSlide()">❮</button>
+        <span class="dot active" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <button onclick="nextSlide()">❯</button>
+    </div>
+    <script>
+        let slideIndex = 1;
+        showSlide(slideIndex);
+        function nextSlide() { showSlide(slideIndex += 1); }
+        function prevSlide() { showSlide(slideIndex += -1); }
+        function currentSlide(n) { showSlide(slideIndex = n); }
+        function showSlide(n) {
+            let slides = document.querySelectorAll('.slide');
+            let dots = document.querySelectorAll('.dot');
+            if (n > slides.length) slideIndex = 1;
+            if (n < 1) slideIndex = slides.length;
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            slides[slideIndex-1].classList.add('active');
+            dots[slideIndex-1].classList.add('active');
+        }
+    </script>
+</body>
+</html>
